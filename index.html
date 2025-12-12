@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverie Records - Vintage Vinyl Store</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: #fdfbf7;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 50px 40px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 3em;
+            color: #3a3228;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-family: 'Crimson Text', serif;
+            font-style: italic;
+            color: #8b7355;
+            font-size: 1.1em;
+        }
+        
+        .player-section {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .vinyl-player {
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+        
+        .turntable {
+            width: 100%;
+            height: 100%;
+            background: #4a3f35;
+            border-radius: 50%;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3), inset 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .vinyl {
+            width: 85%;
+            height: 85%;
+            background: radial-gradient(circle, #1a1a1a 35%, #0a0a0a 35%, #0a0a0a 37%, #1a1a1a 37%);
+            border-radius: 50%;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .vinyl.spinning {
+            animation: spin 3s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .vinyl::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 25%;
+            height: 25%;
+            background: #8b7355;
+            border-radius: 50%;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .vinyl::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12%;
+            height: 12%;
+            background: #3a3228;
+            border-radius: 50%;
+        }
+        
+        .tonearm {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 120px;
+            height: 3px;
+            background: #6b5d4f;
+            transform-origin: right center;
+            transform: rotate(-35deg);
+            border-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: transform 0.5s ease;
+        }
+        
+        .tonearm.playing {
+            transform: rotate(-10deg);
+        }
+        
+        .tonearm::after {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: -3px;
+            width: 10px;
+            height: 10px;
+            background: #c9b896;
+            border-radius: 50%;
+        }
+        
+        .now-playing {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .album-info {
+            background: #f5f1e8;
+            padding: 25px;
+            border-radius: 6px;
+            border-left: 4px solid #8b7355;
+            margin-bottom: 20px;
+        }
+        
+        .album-info h3 {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.5em;
+            color: #3a3228;
+            margin-bottom: 8px;
+        }
+        
+        .album-info p {
+            color: #6b5d4f;
+            line-height: 1.6;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            background: #6b5d4f;
+            color: #fdfbf7;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+        
+        button:hover {
+            background: #8b7355;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:disabled {
+            background: #c9b896;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .collection {
+            margin-top: 40px;
+        }
+        
+        .collection h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.8em;
+            color: #3a3228;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .album-card {
+            background: #f5f1e8;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .album-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: #8b7355;
+        }
+        
+        .album-card.playing {
+            border-color: #8b7355;
+            background: #ebe4d5;
+        }
+        
+        .album-card h4 {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.1em;
+            color: #3a3228;
+            margin-bottom: 8px;
+        }
+        
+        .album-card p {
+            font-size: 0.9em;
+            color: #6b5d4f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Reverie Records</h1>
+            <p class="subtitle">Where timeless melodies find home</p>
+        </header>
+        
+        <div class="player-section">
+            <div class="vinyl-player">
+                <div class="turntable">
+                    <div class="vinyl" id="vinyl"></div>
+                    <div class="tonearm" id="tonearm"></div>
+                </div>
+            </div>
+            
+            <div class="now-playing">
+                <div class="album-info" id="albumInfo">
+                    <h3>Select an Album</h3>
+                    <p>Choose from our carefully curated collection to begin your musical journey.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="playBtn" disabled>Play</button>
+            <button id="pauseBtn" disabled>Pause</button>
+            <button id="stopBtn" disabled>Stop</button>
+        </div>
+        
+        <div class="collection">
+            <h2>Our Collection</h2>
+            <div class="albums-grid" id="albumsGrid"></div>
+        </div>
+    </div>
+    
+    <audio id="audioPlayer"></audio>
+    
+    <script>
+        const albums = [
+            {
+                artist: "Lô Borges",
+                album: "Lô Borges",
+                track: "O Trem Azul",
+                description: "Brazilian masterpiece blending bossa nova with progressive rock",
+                file: "O Trem Azul - Lô Borges.mp3"
+            },
+            {
+                artist: "Lô Borges",
+                album: "Lô Borges",
+                track: "Um Girassol Da Cor Do Seu Cabelo",
+                description: "Poetic Brazilian folk with heartfelt melodies",
+                file: "Um Girassol Da Cor Do Seu Cabelo - Lô Borges.mp3"
+            },
+            {
+                artist: "Josiah Queen",
+                album: "The Prodigal",
+                track: "Dusty Bibles",
+                description: "Intimate acoustic reflections on faith and journey",
+                file: "Josiah Queen - Dusty Bibles (Official Lyric Video) - Josiah Queen.mp3"
+            },
+            {
+                artist: "The Paper Kites",
+                album: "Woodland",
+                track: "Crossfire (feat. Amanda Bergman)",
+                description: "Dreamy indie folk with delicate harmonies",
+                file: "The Paper Kites - Crossfire (feat. Amanda Bergman) [Lyrics] - Alter Vibes.mp3"
+            },
+            {
+                artist: "Seu Jorge",
+                album: "Ao Vivo",
+                track: "Zé do Caroço",
+                description: "Soulful Brazilian vocals with contemporary flair",
+                file: "Seu Jorge - Zé do Caroço (Ao Vivo) - anacarolinaVEVO.mp3"
+            },
+            {
+                artist: "Tribalistas",
+                album: "Tribalistas",
+                track: "É Você",
+                description: "Brazilian supergroup blending MPB and contemporary sounds",
+                file: "É Você (2004 Digital Remaster) - Tribalistas.mp3"
+            },
+            {
+                artist: "Gregory Alan Isakov",
+                album: "The Weatherman",
+                track: "Amsterdam",
+                description: "Poetic folk tales from the American West",
+                file: "Amsterdam (Lyrics) - Gregory Alan Isakov - ComedyNightSinging.mp3"
+            },
+            {
+                artist: "Ben Howard",
+                album: "Every Kingdom",
+                track: "Only Love",
+                description: "Introspective British folk with fingerpicking mastery",
+                file: "Ben Howard - Only Love.mp3"
+            },
+            {
+                artist: "Ben Howard",
+                album: "I Forget Where We Were",
+                track: "She Treats Me Well",
+                description: "Atmospheric folk with intricate guitar work",
+                file: "She Treats Me Well - Ben Howard.mp3"
+            },
+            {
+                artist: "Ben Howard",
+                album: "Noonday Dream",
+                track: "All Is Now Harmed",
+                description: "Experimental folk with haunting arrangements",
+                file: "All Is Now Harmed - Ben Howard.mp3"
+            },
+            {
+                artist: "Frank Sinatra",
+                album: "That's Life",
+                track: "That's Life",
+                description: "Timeless crooning from the golden age of jazz",
+                file: "Frank Sinatra - That's Life (Audio).mp3"
+            },
+            {
+                artist: "Zach Bryan",
+                album: "Zach Bryan",
+                track: "28",
+                description: "Raw Americana storytelling with emotional depth",
+                file: "Zach Bryan - 28 - Zach Bryan.mp3"
+            },
+            {
+                artist: "Alex Radice",
+                album: "Singles",
+                track: "I Dont See You Coming Back",
+                description: "Contemporary indie folk with heartfelt lyrics",
+                file: "I Dont See You Coming Back - Alex Radice.mp3"
+            },
+            {
+                artist: "Genesis Ritchot",
+                album: "Paper Dreaming",
+                track: "Paper Dreaming",
+                description: "Ethereal indie with dreamy soundscapes",
+                file: "Paper Dreaming - Genesis Ritchot.mp3"
+            },
+            {
+                artist: "Tiago Nacarato",
+                album: "Singles",
+                track: "Onde Anda Você",
+                description: "Brazilian indie with contemporary sensibilities",
+                file: "Onde Anda Você - Tiago Nacarato.mp3"
+            },
+            {
+                artist: "Eric Clapton",
+                album: "Unplugged",
+                track: "Tears in Heaven",
+                description: "Iconic acoustic ballad of loss and hope",
+                file: "Tears in Heaven (Acoustic Live).mp3"
+            },
+            {
+                artist: "alt-J",
+                album: "An Awesome Wave",
+                track: "Breezeblocks",
+                description: "Indie rock with intricate harmonies and rhythms",
+                file: "alt-J (4) Breezeblocks.mp3"
+            },
+            {
+                artist: "Beirut",
+                album: "Gulag Orkestar",
+                track: "Postcards From Italy",
+                description: "Balkan-influenced indie folk with brass arrangements",
+                file: "Postcards From Italy - Beirut (Lyrics) - Iván Camilo Ortiz Motta.mp3"
+            },
+            {
+                artist: "Kieran Campbell",
+                album: "Aluminum Sheets",
+                track: "Aluminum Sheets",
+                description: "Ambient folk with atmospheric textures",
+                file: "Kieran Campbell, Dakota Cooney - Aluminum Sheets - Kieran Campbell.mp3"
+            },
+            {
+                artist: "Seamus Harty",
+                album: "The Butterfly House",
+                track: "Apeiron",
+                description: "Contemplative instrumental with cinematic qualities",
+                file: "Seamus Harty - The Butterfly House - Apeiron.mp3"
+            },
+            {
+                artist: "Various Artists",
+                album: "Singles",
+                track: "I've Seen It",
+                description: "Hidden gem from an intimate session",
+                file: "I've Seen It.mp3"
+            }
+        ];
+        
+        let currentAlbumIndex = null;
+        let isPlaying = false;
+        
+        const vinyl = document.getElementById('vinyl');
+        const tonearm = document.getElementById('tonearm');
+        const albumInfo = document.getElementById('albumInfo');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const albumsGrid = document.getElementById('albumsGrid');
+        const audioPlayer = document.getElementById('audioPlayer');
+        
+        // Audio player event listeners
+        audioPlayer.addEventListener('ended', () => {
+            stop();
+        });
+        
+        audioPlayer.addEventListener('error', (e) => {
+            console.error('Audio error:', e);
+            alert('Could not load audio file. Make sure all MP3 files are in the same folder as this HTML file.');
+        });
+        
+        // Render albums
+        albums.forEach((album, index) => {
+            const card = document.createElement('div');
+            card.className = 'album-card';
+            card.innerHTML = `
+                <h4>${album.artist}</h4>
+                <p>${album.track}</p>
+            `;
+            card.addEventListener('click', () => selectAlbum(index));
+            albumsGrid.appendChild(card);
+        });
+        
+        function selectAlbum(index) {
+            currentAlbumIndex = index;
+            const album = albums[index];
+            
+            // Update album info
+            albumInfo.innerHTML = `
+                <h3>${album.track}</h3>
+                <p><strong>${album.artist}</strong> - ${album.album}</p>
+                <p style="margin-top: 10px; font-style: italic;">${album.description}</p>
+            `;
+            
+            // Update album cards
+            document.querySelectorAll('.album-card').forEach((card, i) => {
+                card.classList.toggle('playing', i === index);
+            });
+            
+            // Load audio
+            audioPlayer.src = album.file;
+            
+            // Enable controls
+            playBtn.disabled = false;
+            stopBtn.disabled = false;
+            
+            // Auto-play
+            play();
+        }
+        
+        function play() {
+            if (currentAlbumIndex === null) return;
+            
+            audioPlayer.play().then(() => {
+                isPlaying = true;
+                vinyl.classList.add('spinning');
+                tonearm.classList.add('playing');
+                playBtn.disabled = true;
+                pauseBtn.disabled = false;
+            }).catch(err => {
+                console.error('Play error:', err);
+                alert('Could not play audio. Make sure the file exists and is accessible.');
+            });
+        }
+        
+        function pause() {
+            audioPlayer.pause();
+            isPlaying = false;
+            vinyl.classList.remove('spinning');
+            tonearm.classList.remove('playing');
+            playBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+        
+        function stop() {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            pause();
+            currentAlbumIndex = null;
+            albumInfo.innerHTML = `
+                <h3>Select an Album</h3>
+                <p>Choose from our carefully curated collection to begin your musical journey.</p>
+            `;
+            document.querySelectorAll('.album-card').forEach(card => {
+                card.classList.remove('playing');
+            });
+            playBtn.disabled = true;
+            stopBtn.disabled = true;
+        }
+        
+        playBtn.addEventListener('click', play);
+        pauseBtn.addEventListener('click', pause);
+        stopBtn.addEventListener('click', stop);
+    </script>
+</body>
+</html>
